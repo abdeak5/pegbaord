@@ -110,6 +110,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const spinner = document.getElementById("spinner");
     const formMessage = document.getElementById("form-message");
 
+    // Modal Elements
+    const successModal = document.getElementById("success-modal");
+    const modalOrderId = document.getElementById("modal-order-id");
+    const closeModalBtn = document.getElementById("close-modal-btn");
+
+    if (closeModalBtn) {
+        closeModalBtn.addEventListener("click", () => {
+            successModal.style.display = "none";
+        });
+    }
+
     // Populate Wilayas
     WILAYAS.forEach(w => {
         const option = document.createElement("option");
@@ -162,14 +173,21 @@ document.addEventListener("DOMContentLoaded", () => {
         spinner.style.display = "block";
 
         try {
-            await addDoc(collection(db, "orders"), {
+            const docRef = await addDoc(collection(db, "orders"), {
                 ...formData,
                 timestamp: serverTimestamp(),
                 status: 'pending'
             });
 
-            formMessage.textContent = "تم استلام طلبك بنجاح! سنتصل بك قريباً للتأكيد.";
-            formMessage.classList.add("success");
+            // Show success modal
+            if (successModal) {
+                modalOrderId.textContent = docRef.id;
+                successModal.style.display = "flex";
+            } else {
+                formMessage.textContent = "تم استلام طلبك بنجاح! سنتصل بك قريباً للتأكيد.";
+                formMessage.classList.add("success");
+            }
+
             form.reset();
             updatePrice();
         } catch (error) {

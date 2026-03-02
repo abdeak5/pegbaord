@@ -20,28 +20,55 @@ document.addEventListener("DOMContentLoaded", async () => {
     const loadingDiv = document.getElementById("loading");
     const totalOrdersCount = document.getElementById("total-orders-count");
 
-    try {
-        const q = query(collection(db, "orders"), orderBy("timestamp", "desc"));
-        const querySnapshot = await getDocs(q);
+    // Login Elements
+    const loginOverlay = document.getElementById("login-overlay");
+    const mainContent = document.getElementById("main-content");
+    const passwordInput = document.getElementById("admin-password");
+    const loginBtn = document.getElementById("login-btn");
+    const loginError = document.getElementById("login-error");
 
-        loadingDiv.style.display = "none";
+    const checkPassword = () => {
+        if (passwordInput.value === "2026") {
+            loginOverlay.style.display = "none";
+            mainContent.style.display = "block";
+            fetchOrders();
+        } else {
+            loginError.style.display = "block";
+            passwordInput.value = "";
+        }
+    };
 
-        let count = 0;
+    loginBtn.addEventListener("click", checkPassword);
+    passwordInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+            checkPassword();
+        }
+    });
 
-        querySnapshot.forEach((doc) => {
-            count++;
-            const data = doc.data();
+    const fetchOrders = async () => {
 
-            // Format timestamp
-            let dateStr = "غير معروف";
-            if (data.timestamp) {
-                const date = data.timestamp.toDate();
-                dateStr = date.toLocaleString('ar-DZ');
-            }
+        try {
+            const q = query(collection(db, "orders"), orderBy("timestamp", "desc"));
+            const querySnapshot = await getDocs(q);
 
-            const tr = document.createElement("tr");
+            loadingDiv.style.display = "none";
 
-            tr.innerHTML = `
+            let count = 0;
+
+            querySnapshot.forEach((doc) => {
+                count++;
+                const data = doc.data();
+
+                // Format timestamp
+                let dateStr = "غير معروف";
+                if (data.timestamp) {
+                    const date = data.timestamp.toDate();
+                    dateStr = date.toLocaleString('ar-DZ');
+                }
+
+                const tr = document.createElement("tr");
+
+                tr.innerHTML = `
                 <td dir="ltr" style="text-align: right;">${dateStr}</td>
                 <td>${data.firstName || ''} ${data.lastName || ''}</td>
                 <td dir="ltr" style="text-align: right;">${data.phone || ''}</td>
@@ -52,18 +79,19 @@ document.addEventListener("DOMContentLoaded", async () => {
                 <td><span class="status-badge status-pending">${data.status === 'pending' ? 'قيد الانتظار' : (data.status || 'قيد الانتظار')}</span></td>
             `;
 
-            ordersBody.appendChild(tr);
-        });
+                ordersBody.appendChild(tr);
+            });
 
-        totalOrdersCount.textContent = count;
+            totalOrdersCount.textContent = count;
 
-        if (count === 0) {
-            ordersBody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 20px;">لا توجد طلبات بعد</td></tr>`;
+            if (count === 0) {
+                ordersBody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 20px;">لا توجد طلبات بعد</td></tr>`;
+            }
+
+        } catch (error) {
+            console.error("Error fetching orders: ", error);
+            loadingDiv.textContent = "حدث خطأ أثناء تحميل الطلبات.";
+            loadingDiv.style.color = "red";
         }
-
-    } catch (error) {
-        console.error("Error fetching orders: ", error);
-        loadingDiv.textContent = "حدث خطأ أثناء تحميل الطلبات.";
-        loadingDiv.style.color = "red";
-    }
+    };
 });
