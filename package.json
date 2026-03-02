@@ -12,5 +12,7 @@
   "dependencies": {
     "resend": "^6.9.3"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
 }
