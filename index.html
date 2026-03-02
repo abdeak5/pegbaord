@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوح التعليق الاحترافي Peg Board - ترتيب وتنظيم لمساحتك</title>
+    <meta name="description"
+        content="اشترِ لوح التعليق Peg Board لتنظيم مكتبك أو غرفتك في الجزائر بسعر 5900 دج فقط مع توصيل لـ 69 ولاية.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">PegBoard <span>DZ</span></div>
+            <a href="#order-section" class="btn-primary">اطلب الآن</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-container">
+                <div class="hero-text">
+                    <h1>غيّر شكل مكتبك ومساحتك مع <span class="highlight">Peg Board</span></h1>
+                    <p>أفضل لوح تعليق عالي الجودة لتنظيم أدواتك، إكسسواراتك، ومعداتك المكتبية بلمسة عصرية وأنيقة. متوافق
+                        مع كافة الديكورات.</p>
+                    <div class="price-tag">
+                        <span class="old-price">6800 دج</span>
+                        <div class="new-price">فقط بـ <span>5900 دج</span></div>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="#order-section" class="btn-primary hero-btn">إطلب المنتج</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <!-- We will use one of the images from the desktop folder -->
+                    <img src="001dc076-2eb5-4c0c-af9b-4d15cea23736.jpg" alt="Peg Board لوح تنظيم" class="floating-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Gallery -->
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">لماذا تختار لوح Peg Board؟</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">✨</div>
+                        <h3>تصميم عصري</h3>
+                        <p>يضيف لمسة جمالية مبهرة لغرفتك أو مكتبك، ويتماشى مع مختلف أساليب الديكور.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🛠️</div>
+                        <h3>عملي ومرن</h3>
+                        <p>يمكنك تغيير أماكن الإكسسوارات بكل سهولة ليتناسب مع احتياجاتك المتغيرة.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💪</div>
+                        <h3>صلابة ومتانة</h3>
+                        <p>مصنوع من مواد عالية الجودة تضمن تحمله للأوزان المختلفة لفترة طويلة.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery">
+            <div class="container">
+                <div class="gallery-grid">
+                    <img src="002461a1-6c5a-4a9e-ad8f-dc3d35fbaba0.jpg" alt="صورة للمنتج 1">
+                    <img src="12c8b7ef-cc4b-43d1-ac91-231d6f3f94fb.jpg" alt="صورة للمنتج 2">
+                    <img src="3a883f01-f2a1-47a9-bfe2-0ef17fdb8e1d.jpg" alt="صورة للمنتج 3">
+                    <img src="4698ccc5-0dae-4715-aaa0-ca02bf31650b.jpg" alt="صورة للمنتج 4">
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Section -->
+        <section id="order-section" class="order-section">
+            <div class="container order-container">
+                <div class="order-form-wrapper">
+                    <h2>أدخل معلوماتك للطلب الآن</h2>
+                    <p>التوصيل متوفر إلى 69 ولاية جزائرية!</p>
+
+                    <form id="order-form" class="order-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">الإسم</label>
+                                <input type="text" id="firstName" name="firstName" required placeholder="أدخل إسمك">
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">اللقب</label>
+                                <input type="text" id="lastName" name="lastName" required placeholder="أدخل لقبك">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="05XX XX XX XX" dir="ltr">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="wilaya">الولاية</label>
+                            <select id="wilaya" name="wilaya" required>
+                                <option value="" disabled selected>اختر الولاية</option>
+                                <!-- Will be populated by JS -->
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">العنوان التفصيلي (البلدية، الحي)</label>
+                            <input type="text" id="address" name="address" required
+                                placeholder="مثال: بلدية الرويبة، حي 5 جويلية">
+                        </div>
+
+                        <div class="delivery-options">
+                            <label class="delivery-title">نوع التوصيل</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="deliveryType" value="desk" checked>
+                                    <span class="radio-custom"></span>
+                                    إلى مكتب التوصيل (أرخص)
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="deliveryType" value="home">
+                                    <span class="radio-custom"></span>
+                                    إلى باب المنزل
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Price Summary -->
+                        <div class="price-summary">
+                            <div class="summary-line">
+                                <span>سعر المنتج:</span>
+                                <span>5900 دج</span>
+                            </div>
+                            <div class="summary-line">
+                                <span>سعر التوصيل:</span>
+                                <span id="delivery-price">0 دج</span>
+                            </div>
+                            <div class="summary-line total">
+                                <span>المجموع الإجمالي:</span>
+                                <span id="total-price">5900 دج</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="submit-btn">
+                            تأكيد الطلب
+                            <span class="spinner" id="spinner" style="display: none;"></span>
+                        </button>
+                        <div id="form-message" class="form-message"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 PegBoard DZ. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
